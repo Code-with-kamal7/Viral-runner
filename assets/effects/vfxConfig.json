@@ -1,0 +1,8 @@
+{
+  "dustSpawnInterval": 0.06,
+  "maxParticles": 90,
+  "slowMoDurationSec": 1.15,
+  "slowMoTimeScale": 0.24,
+  "cameraShakeCrash": 0.85,
+  "cameraShakeNearMiss": 0.24
+}

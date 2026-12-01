@@ -1,0 +1,216 @@
+{
+  "bgm": "assets/audio/subway-surfers.mp3",
+  "defaultCooldownMs": 2200,
+  "approachTriggerDistance": 22,
+  "events": {
+    "approach": [
+      "assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3",
+      "assets/audio/lavden-bhojyam.mp3",
+      "assets/audio/donald-trump-fake-news-sound-effect.mp3",
+      "assets/audio/grout-bhar-denge.mp3"
+    ],
+    "jump": [
+      "assets/audio/wah-modiji-wah.mp3",
+      "assets/audio/maja-aaya.mp3",
+      "assets/audio/grout-bhar-denge.mp3"
+    ],
+    "slide": [
+      "assets/audio/lavden-bhojyam.mp3",
+      "assets/audio/modis-oh-my-god.mp3",
+      "assets/audio/donald-trump-made-in-china.mp3"
+    ],
+    "near_miss": [
+      "assets/audio/wah-modiji-wah.mp3",
+      "assets/audio/maja-aaya.mp3"
+    ],
+    "powerup": [
+      "assets/audio/7-crore-amitabh-baccan.mp3",
+      "assets/audio/modi-sab-changasi.mp3",
+      "assets/audio/donald-trump-approves-this.mp3"
+    ],
+    "coin_milestone": [
+      "assets/audio/7-crore-amitabh-baccan.mp3",
+      "assets/audio/itne-paise.mp3"
+    ],
+    "crash": [
+      "assets/audio/rahul-gandhi-khatam-tata-good-bye.mp3",
+      "assets/audio/angry-amitabh.mp3",
+      "assets/audio/modi-ji-rona-band-kijiye.mp3",
+      "assets/audio/gandhi-ji-meme.mp3",
+      "assets/audio/donald-trump-bye-bye.mp3"
+    ]
+  },
+  "characters": {
+    "modi": {
+      "select": [
+        "assets/audio/modi-sab-changasi.mp3",
+        "assets/audio/wah-modiji-wah.mp3",
+        "assets/audio/modis-oh-my-god.mp3"
+      ],
+      "jump": [
+        "assets/audio/wah-modiji-wah.mp3",
+        "assets/audio/modis-oh-my-god.mp3"
+      ],
+      "slide": [
+        "assets/audio/lavden-bhojyam.mp3",
+        "assets/audio/modis-oh-my-god.mp3"
+      ],
+      "approach": [
+        "assets/audio/modis-oh-my-god.mp3",
+        "assets/audio/is-ka-karan-narendar-modi.mp3",
+        "assets/audio/lavden-bhojyam.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/wah-modiji-wah.mp3",
+        "assets/audio/modi-sab-changasi.mp3"
+      ],
+      "powerup": [
+        "assets/audio/modi-sab-changasi.mp3",
+        "assets/audio/modi-modi-modi-modi-kids.mp3"
+      ],
+      "death": [
+        "assets/audio/modi-ji-rona-band-kijiye.mp3",
+        "assets/audio/modi-ji-bhojyam.mp3"
+      ]
+    },
+    "rahul": {
+      "select": [
+        "assets/audio/maja-aaya.mp3",
+        "assets/audio/aloo-machine.mp3"
+      ],
+      "jump": [
+        "assets/audio/maja-aaya.mp3"
+      ],
+      "slide": [
+        "assets/audio/maja-aaya.mp3",
+        "assets/audio/aloo-machine.mp3"
+      ],
+      "approach": [
+        "assets/audio/aloo-machine.mp3",
+        "assets/audio/maja-aaya.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/maja-aaya.mp3"
+      ],
+      "powerup": [
+        "assets/audio/aloo-machine.mp3",
+        "assets/audio/maja-aaya.mp3"
+      ],
+      "death": [
+        "assets/audio/rahul-gandhi-khatam-tata-good-bye.mp3"
+      ]
+    },
+    "trump": {
+      "select": [
+        "assets/audio/donald-trump-approves-this.mp3",
+        "assets/audio/donald-trump-fake-news-sound-effect.mp3",
+        "assets/audio/donald-trump-made-in-china.mp3"
+      ],
+      "jump": [
+        "assets/audio/donald-trump-made-in-china.mp3",
+        "assets/audio/donald-trump-fake-news-sound-effect.mp3"
+      ],
+      "slide": [
+        "assets/audio/donald-trump-fake-news-sound-effect.mp3",
+        "assets/audio/donald-trump-made-in-china.mp3"
+      ],
+      "approach": [
+        "assets/audio/i_will_build_a_great_great_wall_on_our_southern_bo.mp3",
+        "assets/audio/donald-trump-fake-news-sound-effect.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/donald-trump-approves-this.mp3",
+        "assets/audio/donald-trump-made-in-china.mp3"
+      ],
+      "powerup": [
+        "assets/audio/donald-trump-approves-this.mp3"
+      ],
+      "death": [
+        "assets/audio/donald-trump-bye-bye.mp3",
+        "assets/audio/i_will_build_a_great_great_wall_on_our_southern_bo.mp3"
+      ]
+    },
+    "gandhi": {
+      "select": [
+        "assets/audio/gandhi-ji-meme.mp3",
+        "assets/audio/gandhi-ji-funny-speech.mp3"
+      ],
+      "jump": [
+        "assets/audio/gandhi-ji-meme.mp3"
+      ],
+      "slide": [
+        "assets/audio/gandhi-ji-meme.mp3"
+      ],
+      "approach": [
+        "assets/audio/gandhi-ji-funny-speech.mp3",
+        "assets/audio/gandhi-ji-meme.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/gandhi-ji-meme.mp3"
+      ],
+      "powerup": [
+        "assets/audio/gandhi-ji-funny-speech.mp3"
+      ],
+      "death": [
+        "assets/audio/gandhi-ji-meme.mp3",
+        "assets/audio/gandhi-ji-funny-speech.mp3"
+      ]
+    },
+    "amitabh": {
+      "select": [
+        "assets/audio/7-crore-amitabh-baccan.mp3",
+        "assets/audio/itne-paise.mp3"
+      ],
+      "jump": [
+        "assets/audio/7-crore-amitabh-baccan.mp3"
+      ],
+      "slide": [
+        "assets/audio/itne-paise.mp3",
+        "assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3"
+      ],
+      "approach": [
+        "assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3",
+        "assets/audio/ma-ka-bhosda-aag.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/7-crore-amitabh-baccan.mp3",
+        "assets/audio/itne-paise.mp3"
+      ],
+      "powerup": [
+        "assets/audio/7-crore-amitabh-baccan.mp3",
+        "assets/audio/kbc-answer-locked-in.mp3"
+      ],
+      "death": [
+        "assets/audio/angry-amitabh.mp3",
+        "assets/audio/ma-ka-bhosda-aag.mp3"
+      ]
+    },
+    "grout": {
+      "select": [
+        "assets/audio/grout-bhar-denge.mp3"
+      ],
+      "jump": [
+        "assets/audio/grout-bhar-denge.mp3"
+      ],
+      "slide": [
+        "assets/audio/grout-bhar-denge.mp3",
+        "assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3"
+      ],
+      "approach": [
+        "assets/audio/grout-bhar-denge.mp3"
+      ],
+      "near_miss": [
+        "assets/audio/grout-bhar-denge.mp3",
+        "assets/audio/wah-modiji-wah.mp3"
+      ],
+      "powerup": [
+        "assets/audio/grout-bhar-denge.mp3",
+        "assets/audio/7-crore-amitabh-baccan.mp3"
+      ],
+      "death": [
+        "assets/audio/grout-bhar-denge.mp3",
+        "assets/audio/rahul-gandhi-khatam-tata-good-bye.mp3"
+      ]
+    }
+  }
+}

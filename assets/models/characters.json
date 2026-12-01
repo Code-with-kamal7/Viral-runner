@@ -1,0 +1,46 @@
+{
+  "characters": [
+    {
+      "id": "modi",
+      "name": "Narendra Modi",
+      "tagline": "Modi Jacket • Sab Changa Si",
+      "accent": "#ff8c1a",
+      "badge": "NM"
+    },
+    {
+      "id": "rahul",
+      "name": "Rahul Gandhi",
+      "tagline": "White Tee • Bharat Sprint",
+      "accent": "#38bdf8",
+      "badge": "RG"
+    },
+    {
+      "id": "trump",
+      "name": "Donald Trump",
+      "tagline": "Red Power Tie • Golden Swoop",
+      "accent": "#ef4444",
+      "badge": "DT"
+    },
+    {
+      "id": "gandhi",
+      "name": "Mahatma Gandhi",
+      "tagline": "Round Specs • Turbo Lathi",
+      "accent": "#facc15",
+      "badge": "MG"
+    },
+    {
+      "id": "amitabh",
+      "name": "Amitabh Bachchan",
+      "tagline": "KBC Blazer • 7 Crore Host",
+      "accent": "#c084fc",
+      "badge": "AB"
+    },
+    {
+      "id": "grout",
+      "name": "Grout Wale Bhai",
+      "tagline": "Hard Hat • Grout Bhar Denge",
+      "accent": "#22c55e",
+      "badge": "GB"
+    }
+  ]
+}

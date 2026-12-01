@@ -1,0 +1,19 @@
+{
+  "name": "viral-runner",
+  "version": "1.0.0",
+  "description": "VIRAL RUNNER - Indian Meme 3D Endless Runner in Three.js",
+  "main": "game.js",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "threejs",
+    "endless-runner",
+    "3d-game",
+    "indian-meme"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.183.0"
+  }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIRAL RUNNER – Indian Meme 3D Endless Runner</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="game-container" aria-label="Viral Runner 3D Canvas"></div>
+
+    <!-- Fullscreen VFX Overlays -->
+    <div id="motion-blur" class="vfx-layer" aria-hidden="true"></div>
+    <div id="speed-lines" class="vfx-layer" aria-hidden="true"></div>
+    <div id="screen-flash" class="vfx-layer" aria-hidden="true"></div>
+
+    <!-- Live In-Game HUD -->
+    <header id="hud" class="hidden" aria-live="polite">
+      <div class="hud-left">
+        <div class="stat-pill primary">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+          <span id="hud-multiplier" class="multiplier-badge">1x</span>
+        </div>
+        <div class="stat-pill subtle theme-pill-box">
+          <div class="theme-meta-row">
+            <span class="stat-label">BEST <strong id="hud-best" class="best-inline">0</strong></span>
+            <span class="sep">•</span>
+            <span id="hud-theme-pill" class="theme-tag">INDIAN CITY</span>
+          </div>
+          <div class="theme-progress-track">
+            <div id="hud-theme-progress" class="theme-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-pill">
+          <span class="stat-label">DIST</span>
+          <span id="hud-distance" class="stat-value">0 m</span>
+        </div>
+        <div class="stat-pill speed-pill">
+          <span class="stat-label">SPD</span>
+          <span id="hud-speed" class="stat-value">65 km/h</span>
+        </div>
+        <div class="stat-pill coin-pill">
+          <span class="coin-dot" aria-hidden="true">₹</span>
+          <span id="hud-coins" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-sound-hud" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause (Esc)">⏸</button>
+      </div>
+    </header>
+
+    <!-- Active Power-Up Badges -->
+    <div id="powerup-bar" class="powerup-bar hidden" aria-live="polite">
+      <span id="badge-speed" class="pu-pill speed hidden">⚡ TURBO <strong id="timer-speed">0s</strong></span>
+      <span id="badge-magnet" class="pu-pill magnet hidden">🧲 MAGNET <strong id="timer-magnet">0s</strong></span>
+      <span id="badge-shield" class="pu-pill shield hidden">🛡️ SHIELD READY</span>
+    </div>
+
+    <!-- Meme Voice Caption & Event Toast -->
+    <div id="voice-caption" class="voice-caption hidden" aria-hidden="true">
+      <span class="voice-wave">🔊</span>
+      <span id="voice-caption-text">Playing meme audio</span>
+    </div>
+    <div id="event-toast" class="event-toast hidden" aria-hidden="true"></div>
+
+    <!-- MAIN MENU -->
+    <section id="menu-screen" class="overlay menu-overlay">
+      <div class="panel menu-panel glow-panel">
+        <div class="badge-row">
+          <span class="desi-badge">INDIAN MEME 3D RUNNER</span>
+          <span class="best-badge">BEST: <strong id="menu-best-score">0</strong></span>
+        </div>
+
+        <h1 class="game-title">VIRAL RUNNER</h1>
+        <p class="game-subtitle">PARODY EDITION • 6 LEGENDS</p>
+
+        <div class="selected-char-banner">
+          <div class="sc-left">
+            <span id="menu-char-avatar" class="avatar-badge">NM</span>
+            <div class="sc-info">
+              <strong id="menu-char-name">Narendra Modi</strong>
+              <span id="menu-char-style" class="sc-style">Modi Jacket • Sab Changa Si</span>
+            </div>
+          </div>
+          <button id="btn-menu-hear-voice" class="btn-chip-voice" type="button" title="Hear Character Voice">
+            🔊 Voice
+          </button>
+        </div>
+
+        <!-- Quick Character Switcher Strip -->
+        <div id="menu-char-strip" class="quick-char-strip" aria-label="Quick Select Character"></div>
+
+        <button id="btn-play" class="btn btn-primary btn-lg play-cta" type="button">
+          ▶ PLAY NOW
+        </button>
+
+        <div class="menu-actions-row">
+          <button id="btn-open-chars" class="btn btn-secondary" type="button">
+            🎭 3D Character Stage
+          </button>
+          <button id="btn-open-settings" class="btn btn-secondary" type="button">
+            ⚙ Settings &amp; Audio
+          </button>
+        </div>
+
+        <div class="menu-subrow">
+          <button id="btn-sound-menu" class="btn btn-ghost btn-sm" type="button">🔊 Sound: ON</button>
+          <span id="audio-status-text" class="audio-status">Loading meme clips...</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item"><span class="keys">← / → or A / D</span><span class="desc">Switch Lanes</span></div>
+          <div class="control-item"><span class="keys">Space / ↑</span><span class="desc">Jump</span></div>
+          <div class="control-item"><span class="keys">↓ / S</span><span class="desc">Slide Under Arches</span></div>
+          <div class="control-item"><span class="keys">Mobile Swipes</span><span class="desc">Swipe Anywhere</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D CHARACTER SELECTION SCREEN -->
+    <section id="character-screen" class="overlay char-overlay hidden">
+      <div class="char-stage-hud">
+        <div class="char-header-card">
+          <div class="char-header-top">
+            <span class="desi-badge">PARODY CHARACTER SELECT</span>
+            <button id="btn-char-hear-voice" class="btn-chip-voice" type="button">🔊 Hear Voice</button>
+          </div>
+          <h2 id="char-preview-name" class="char-title">Narendra Modi</h2>
+          <p id="char-preview-tagline" class="char-tagline">Modi Jacket • Sab Changa Si</p>
+          <p id="char-preview-trait" class="char-trait">Steady Leader March</p>
+        </div>
+
+        <div class="char-bottom-dock">
+          <div id="char-cards" class="char-cards"></div>
+          <div class="char-footer-actions">
+            <button id="btn-char-back" class="btn btn-ghost" type="button">← Back</button>
+            <button id="btn-char-play" class="btn btn-primary" type="button">▶ RUN WITH CHARACTER</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS MODAL -->
+    <section id="settings-screen" class="overlay hidden">
+      <div class="panel settings-panel">
+        <h2 class="panel-title">GAME &amp; AUDIO SETTINGS</h2>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <span>Master Sound</span>
+            <button id="btn-sound-settings" class="btn btn-secondary btn-sm" type="button">🔊 Sound: ON</button>
+          </div>
+
+          <div class="config-box">
+            <div class="config-header">
+              <label for="bgm-volume-slider">Background Music (Subway Surfers)</label>
+              <span id="bgm-volume-val" class="config-val">36%</span>
+            </div>
+            <input id="bgm-volume-slider" type="range" min="0" max="100" step="2" value="36" />
+          </div>
+
+          <div class="config-box">
+            <div class="config-header">
+              <label for="voice-volume-slider">Meme Voice &amp; SFX Volume</label>
+              <span id="voice-volume-val" class="config-val">95%</span>
+            </div>
+            <input id="voice-volume-slider" type="range" min="0" max="100" step="5" value="95" />
+          </div>
+
+          <div class="config-box">
+            <div class="config-header">
+              <label for="cooldown-slider">Meme Voice Cooldown</label>
+              <span id="cooldown-val" class="config-val">2.2 s</span>
+            </div>
+            <input id="cooldown-slider" type="range" min="800" max="5000" step="200" value="2200" />
+          </div>
+
+          <div class="config-box">
+            <div class="config-header">
+              <label for="theme-select">Environment Theme</label>
+            </div>
+            <select id="theme-select" class="theme-select">
+              <option value="auto">Auto-Cycle (City → Rally → Village)</option>
+              <option value="city">Indian City Road</option>
+              <option value="rally">Political Rally Road</option>
+              <option value="village">Village Road</option>
+            </select>
+          </div>
+
+          <div class="mapping-summary">
+            <div class="mapping-title">Active Audio Mapping (Per-Character + Event)</div>
+            <div id="audio-mapping-list" class="mapping-list"></div>
+          </div>
+        </div>
+
+        <button id="btn-settings-close" class="btn btn-primary" type="button">✓ DONE</button>
+      </div>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="pause-screen" class="overlay hidden">
+      <div class="panel compact-panel">
+        <h2 class="panel-title">GAME PAUSED</h2>
+        <p class="panel-sub">Catch your breath before the next barricade!</p>
+        <div class="stack-buttons">
+          <button id="btn-resume" class="btn btn-primary" type="button">▶ RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">↻ RESTART</button>
+          <button id="btn-sound-pause" class="btn btn-secondary" type="button">🔊 Sound: ON</button>
+          <button id="btn-menu-pause" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="gameover-screen" class="overlay hidden">
+      <div class="panel gameover-panel glow-panel">
+        <div id="crash-reason" class="crash-pill">CRASHED!</div>
+        <h2 class="panel-title danger-title">KHATAM! TATA! GOODBYE!</h2>
+        <p id="gameover-char-line" class="panel-sub">Runner: Narendra Modi</p>
+        <div id="new-best-banner" class="new-best hidden">🏆 NEW HIGH SCORE!</div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">FINAL SCORE</span>
+            <span id="go-score" class="summary-value">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">DISTANCE</span>
+            <span id="go-distance" class="summary-value">0 m</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">COINS</span>
+            <span id="go-coins" class="summary-value">0</span>
+          </div>
+          <div class="summary-card highlight">
+            <span class="summary-label">BEST SCORE</span>
+            <span id="go-best" class="summary-value">0</span>
+          </div>
+        </div>
+
+        <div class="stack-buttons">
+          <button id="btn-restart" class="btn btn-primary btn-lg" type="button">↻ PLAY AGAIN</button>
+          <button id="btn-go-chars" class="btn btn-secondary" type="button">🎭 CHANGE CHARACTER</button>
+          <button id="btn-menu-gameover" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
